@@ -77,7 +77,7 @@ class MissoesTest extends ApiBaseTest {
 
     // ---------------------------------------------------------------- Missão 2
 
-    @Disabled("Missão 2")
+    // @Disabled("Missão 2")
     @Test
     void missao2_pagamentoAprovadoMudaOPedidoParaPago() throws Exception {
         long pedido = criarPedido("Suco", 1);
@@ -88,7 +88,7 @@ class MissoesTest extends ApiBaseTest {
                 .andExpect(jsonPath("$.formaPagamento").value("PIX"));
     }
 
-    @Disabled("Missão 2")
+    // @Disabled("Missão 2")
     @Test
     void missao2_mesmaChaveNaoCobraDuasVezes() throws Exception {
         long pedido = criarPedido("Suco", 1);
@@ -104,7 +104,7 @@ class MissoesTest extends ApiBaseTest {
         assertThat(gateway.totalDeCobrancas()).isEqualTo(cobrancasAntes + 1);
     }
 
-    @Disabled("Missão 2")
+    // @Disabled("Missão 2")
     @Test
     void missao2_pedidoJaPagoNaoAceitaOutroPagamento() throws Exception {
         long pedido = criarPedido("Suco", 1);
@@ -114,7 +114,7 @@ class MissoesTest extends ApiBaseTest {
                 .andExpect(status().isUnprocessableEntity());
     }
 
-    @Disabled("Missão 2")
+    // @Disabled("Missão 2")
     @Test
     void missao2_formaRecusadaPeloGatewayMantemOPedidoAguardando() throws Exception {
         long pedido = criarPedido("Suco", 1);
@@ -126,7 +126,7 @@ class MissoesTest extends ApiBaseTest {
                 .andExpect(jsonPath("$.status").value("AGUARDANDO_PAGAMENTO"));
     }
 
-    @Disabled("Missão 2")
+    // @Disabled("Missão 2")
     @Test
     void missao2_semChaveDeIdempotenciaResponde400() throws Exception {
         long pedido = criarPedido("Suco", 1);

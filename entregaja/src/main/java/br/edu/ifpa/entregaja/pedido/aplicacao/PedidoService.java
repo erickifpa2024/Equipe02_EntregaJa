@@ -14,6 +14,8 @@ import br.edu.ifpa.entregaja.pedido.dominio.Pedido;
 import br.edu.ifpa.entregaja.pedido.dominio.StatusPedido;
 import br.edu.ifpa.entregaja.pedido.persistencia.PedidoRepository;
 import br.edu.ifpa.entregaja.pedido.dominio.ItemPedido;
+import br.edu.ifpa.entregaja.compartilhado.RegraDeNegocioException;
+import br.edu.ifpa.entregaja.pagamento.ResultadoPagamento;
 
 /**
  * Camada de serviço (aplicacao): coordena o caso de uso e abre a transação.
@@ -75,7 +77,23 @@ public class PedidoService {
      */
     @Transactional
     public PedidoDTO pagar(Long id, String chaveIdempotencia, PagamentoDTO dados) {
-        throw new NaoImplementadoException("Missão 2: o pagamento ainda não foi implementado.");
+        Pedido pedido = pedidoOuErro(id);
+
+        if (chaveIdempotencia.equals(pedido.getChavePagamento())) {
+            return PedidoDTO.de(pedido);
+        }
+
+        if (pedido.getStatus() != StatusPedido.AGUARDANDO_PAGAMENTO) {
+            throw new RegraDeNegocioException("Pedido não está aguardando pagamento.");
+        }
+
+        ResultadoPagamento resultado = gateway.cobrar(chaveIdempotencia, pedido.getTotal(), dados.forma());
+        if (!resultado.aprovado()) {
+            throw new RegraDeNegocioException(resultado.motivo());
+        }
+
+        pedido.registrarPagamento(chaveIdempotencia, dados.forma().toUpperCase());
+        return PedidoDTO.de(pedido);
     }
 
     /** MISSÃO 3 - avancar o status da entrega, respeitando a ordem. */

@@ -67,6 +67,15 @@ public class Pedido {
         return itens.stream().map(ItemPedido::getSubtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
+    public void registrarPagamento(String chave, String forma) {
+        if (status != StatusPedido.AGUARDANDO_PAGAMENTO) {
+            throw new RegraDeNegocioException("Pedido " + status + " não pode ser pago.");
+        }
+        this.chavePagamento = chave;
+        this.formaPagamento = forma;
+        this.status = StatusPedido.PAGO;
+    }
+
     public void cancelar() {
         if (status != StatusPedido.AGUARDANDO_PAGAMENTO && status != StatusPedido.PAGO) {
             throw new RegraDeNegocioException("Pedido " + status + " não pode mais ser cancelado.");
