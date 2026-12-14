@@ -16,7 +16,8 @@ import br.edu.ifpa.entregaja.pagamento.GatewayPagamentoSimulado;
 
 /**
  * Testes das missões. Eles começam desligados (@Disabled).
- * Quando a equipe terminar uma missão, apaga a linha @Disabled dos testes dela e roda "mvn test".
+ * Quando a equipe terminar uma missão, apaga a linha @Disabled dos testes dela
+ * e roda "mvn test".
  * A missão esta cumprida quando os testes dela passam.
  */
 class MissoesTest extends ApiBaseTest {
@@ -39,7 +40,7 @@ class MissoesTest extends ApiBaseTest {
 
     // ---------------------------------------------------------------- Missão 1
 
-    @Disabled("Missão 1")
+    // @Disabled("Missão 1")
     @Test
     void missao1_cancelarDevolveOsItensAoEstoque() throws Exception {
         int antes = estoqueDe("Coxinha");
@@ -53,7 +54,7 @@ class MissoesTest extends ApiBaseTest {
         assertThat(estoqueDe("Coxinha")).isEqualTo(antes);
     }
 
-    @Disabled("Missão 1")
+    // @Disabled("Missão 1")
     @Test
     void missao1_naoCancelaDuasVezes() throws Exception {
         int antes = estoqueDe("Tucupi");
@@ -67,7 +68,7 @@ class MissoesTest extends ApiBaseTest {
         assertThat(estoqueDe("Tucupi")).isEqualTo(antes);
     }
 
-    @Disabled("Missão 1")
+    // @Disabled("Missão 1")
     @Test
     void missao1_cancelarPedidoInexistenteResponde404() throws Exception {
         api.perform(post("/api/pedidos/9999/cancelamento"))
@@ -94,7 +95,8 @@ class MissoesTest extends ApiBaseTest {
         int cobrancasAntes = gateway.totalDeCobrancas();
 
         pagar(pedido, "chave-b-1", "CARTAO").andExpect(status().isOk());
-        // o cliente clicou duas vezes, ou a rede caiu e o aplicativo reenviou a mesma requisição
+        // o cliente clicou duas vezes, ou a rede caiu e o aplicativo reenviou a mesma
+        // requisição
         pagar(pedido, "chave-b-1", "CARTAO")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("PAGO"));
@@ -136,7 +138,8 @@ class MissoesTest extends ApiBaseTest {
     }
 
     // ---------------------------------------------------------------- Missão 3
-    // (depende da missão 2, porque o pedido precisa estar pago para entrar em preparo)
+    // (depende da missão 2, porque o pedido precisa estar pago para entrar em
+    // preparo)
 
     @Disabled("Missão 3")
     @Test

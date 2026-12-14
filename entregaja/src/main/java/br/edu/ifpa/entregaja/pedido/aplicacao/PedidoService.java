@@ -13,6 +13,7 @@ import br.edu.ifpa.entregaja.pagamento.GatewayPagamento;
 import br.edu.ifpa.entregaja.pedido.dominio.Pedido;
 import br.edu.ifpa.entregaja.pedido.dominio.StatusPedido;
 import br.edu.ifpa.entregaja.pedido.persistencia.PedidoRepository;
+import br.edu.ifpa.entregaja.pedido.dominio.ItemPedido;
 
 /**
  * Camada de serviço (aplicacao): coordena o caso de uso e abre a transação.
@@ -33,7 +34,8 @@ public class PedidoService {
 
     /**
      * Fecha o pedido e baixa o estoque na MESMA transação.
-     * Se faltar estoque de qualquer item, nada e gravado (consistencia entre estoque e pedido).
+     * Se faltar estoque de qualquer item, nada e gravado (consistencia entre
+     * estoque e pedido).
      */
     @Transactional
     public PedidoDTO criar(NovoPedidoDTO dados) {
@@ -58,10 +60,19 @@ public class PedidoService {
     /** MISSÃO 1 - cancelar o pedido e devolver os itens ao estoque. */
     @Transactional
     public PedidoDTO cancelar(Long id) {
-        throw new NaoImplementadoException("Missão 1: o cancelamento de pedido ainda não foi implementado.");
+        Pedido pedido = pedidoOuErro(id);
+        pedido.cancelar();
+        for (ItemPedido item : pedido.getItens()) {
+            catalogo.reporEstoque(item.getProdutoId(), item.getQuantidade());
+        }
+        return PedidoDTO.de(pedido);
+
     }
 
-    /** MISSÃO 2 - pagar o pedido pelo gateway, sem cobrar duas vezes a mesma requisição. */
+    /**
+     * MISSÃO 2 - pagar o pedido pelo gateway, sem cobrar duas vezes a mesma
+     * requisição.
+     */
     @Transactional
     public PedidoDTO pagar(Long id, String chaveIdempotencia, PagamentoDTO dados) {
         throw new NaoImplementadoException("Missão 2: o pagamento ainda não foi implementado.");
