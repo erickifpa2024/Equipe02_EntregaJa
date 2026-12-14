@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.edu.ifpa.entregaja.catalogo.aplicacao.CatalogoFachada;
 import br.edu.ifpa.entregaja.catalogo.aplicacao.ProdutoResumo;
 import br.edu.ifpa.entregaja.compartilhado.NaoEncontradoException;
-import br.edu.ifpa.entregaja.compartilhado.NaoImplementadoException;
+//import br.edu.ifpa.entregaja.compartilhado.NaoImplementadoException;
 import br.edu.ifpa.entregaja.pagamento.GatewayPagamento;
 import br.edu.ifpa.entregaja.pedido.dominio.Pedido;
 import br.edu.ifpa.entregaja.pedido.dominio.StatusPedido;
@@ -97,9 +97,12 @@ public class PedidoService {
     }
 
     /** MISSÃO 3 - avancar o status da entrega, respeitando a ordem. */
+
     @Transactional
     public PedidoDTO mudarStatus(Long id, StatusPedido novo) {
-        throw new NaoImplementadoException("Missão 3: o acompanhamento da entrega ainda não foi implementado.");
+        Pedido pedido = pedidoOuErro(id);
+        pedido.avancarPara(novo);
+        return PedidoDTO.de(pedido);
     }
 
     private Pedido pedidoOuErro(Long id) {

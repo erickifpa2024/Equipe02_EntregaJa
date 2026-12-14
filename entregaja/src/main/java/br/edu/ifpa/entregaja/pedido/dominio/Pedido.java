@@ -76,6 +76,19 @@ public class Pedido {
         this.status = StatusPedido.PAGO;
     }
 
+    public void avancarPara(StatusPedido novo) {
+        boolean transicaoValida = (status == StatusPedido.PAGO && novo == StatusPedido.EM_PREPARO)
+                || (status == StatusPedido.EM_PREPARO && novo == StatusPedido.EM_ROTA)
+                || (status == StatusPedido.EM_ROTA && novo == StatusPedido.ENTREGUE);
+
+        if (!transicaoValida) {
+            throw new RegraDeNegocioException(
+                    "Não é permitido avançar de " + status + " para " + novo + ".");
+        }
+
+        status = novo;
+    }
+
     public void cancelar() {
         if (status != StatusPedido.AGUARDANDO_PAGAMENTO && status != StatusPedido.PAGO) {
             throw new RegraDeNegocioException("Pedido " + status + " não pode mais ser cancelado.");
